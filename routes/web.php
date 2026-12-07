@@ -1,5 +1,7 @@
 <?php
+declare(strict_types=1);
 
-return [
-    '/' => [HomeController::class, 'index'],
-];
+$router = new Router();
+$router->get('/', [HomeController::class, 'index']);
+
+return $router;

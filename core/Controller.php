@@ -1,17 +1,27 @@
 <?php
+declare(strict_types=1);
 
-class Controller {
+class Controller
+{
+    protected function view(string $path, array $data = [], string $layout = 'layouts/main'): void
+    {
+        $viewFile = __DIR__ . '/../app/views/' . $path . '.php';
+        $layoutFile = __DIR__ . '/../app/views/' . $layout . '.php';
 
-    // Hiển thị View
-    public function view($path, $data = []) {
-        extract($data);
+        if (!is_file($viewFile)) {
+            http_response_code(500);
+            throw new RuntimeException('Không tìm thấy View: ' . $path);
+        }
 
-        $file = __DIR__ . '/../app/views/' . $path . '.php';
+        extract($data, EXTR_SKIP);
+        ob_start();
+        require $viewFile;
+        $content = ob_get_clean();
 
-        if (file_exists($file)) {
-            require_once $file;
+        if (is_file($layoutFile)) {
+            require $layoutFile;
         } else {
-            die("Không tìm thấy View: " . $path);
+            echo $content;
         }
     }
 }

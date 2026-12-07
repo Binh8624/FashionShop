@@ -1,44 +1,24 @@
 <?php
+declare(strict_types=1);
 
-// Cấu hình đường dẫn
-define('BASE_URL', rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\'));
+$scriptDirectory = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+if (str_ends_with($scriptDirectory, '/public')) {
+    $scriptDirectory = substr($scriptDirectory, 0, -7);
+}
+define('APP_BASE_URL', $scriptDirectory === '/' ? '' : $scriptDirectory);
+define('ASSET_URL', APP_BASE_URL . '/public');
 
-// Kết nối database
 require_once __DIR__ . '/../config/database.php';
-
-// Nạp các thành phần MVC
 require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../core/Controller.php';
+require_once __DIR__ . '/../core/Router.php';
 require_once __DIR__ . '/../app/controllers/HomeController.php';
 
-// Kiểm tra kết nối database
-$database = new Database();
-$database->connect();
-
-// Nạp danh sách Routes
-$routes = require_once __DIR__ . '/../routes/web.php';
-
-// Lấy URL hiện tại
-$url = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$basePath = BASE_URL;
-
-if ($basePath !== '' && strpos($url, $basePath) === 0) {
-    $url = substr($url, strlen($basePath));
-}
-
-$url = '/' . trim($url, '/');
-
-if ($url === '/') {
-    $url = '/';
-}
-
-// Kiểm tra Route
-if (isset($routes[$url])) {
-    [$controller, $method] = $routes[$url];
-
-    $object = new $controller();
-    $object->$method();
-} else {
-    http_response_code(404);
-    echo "404 - Không tìm thấy trang!";
+try {
+    $router = require __DIR__ . '/../routes/web.php';
+    $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');
+} catch (Throwable $e) {
+    error_log((string) $e);
+    http_response_code(500);
+    echo '<h1>Đã xảy ra lỗi</h1><p>Vui lòng kiểm tra cấu hình hoặc nhật ký lỗi của máy chủ.</p>';
 }
