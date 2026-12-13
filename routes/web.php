@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 $router = new Router();
+<<<<<<< HEAD
 
 // ===== Khách hàng =====
 $router->get('/', [HomeController::class, 'index']);
@@ -75,5 +76,8 @@ $router->post('/admin/coupons/delete', [AdminCouponController::class, 'delete'])
 $router->get('/admin/reviews', [AdminReviewController::class, 'index']);
 $router->post('/admin/reviews/update', [AdminReviewController::class, 'update']);
 $router->post('/admin/reviews/delete', [AdminReviewController::class, 'delete']);
+=======
+$router->get('/', [HomeController::class, 'index']);
+>>>>>>> 059dce06aba587c02473ce320094788820a88ecc
 
 return $router;

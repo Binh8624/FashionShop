@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 class Controller
 {
+<<<<<<< HEAD
     // Mọi request POST đều được kiểm tra CSRF token
     public function __construct()
     {
@@ -16,6 +17,8 @@ class Controller
         }
     }
 
+=======
+>>>>>>> 059dce06aba587c02473ce320094788820a88ecc
     protected function view(string $path, array $data = [], string $layout = 'layouts/main'): void
     {
         $viewFile = __DIR__ . '/../app/views/' . $path . '.php';
@@ -37,6 +40,7 @@ class Controller
             echo $content;
         }
     }
+<<<<<<< HEAD
 
     protected function adminView(string $path, array $data = []): void
     {
@@ -100,4 +104,6 @@ class Controller
         require __DIR__ . '/../app/views/errors/404.php';
         exit;
     }
+=======
+>>>>>>> 059dce06aba587c02473ce320094788820a88ecc
 }

@@ -39,6 +39,7 @@ a{text-decoration:none}
 .site-footer{border-top:1px solid var(--line);background:#fff}
 .footer-brand{font-size:1.1rem}
 @media(max-width:767px){.hero-section{min-height:440px}.hero-content{padding:60px 0}.hero-section:after{right:-230px;opacity:.5}.section-space{padding:55px 0}.section-heading{display:block}.section-heading p{margin-top:10px}.category-card{min-height:230px}.header-actions{padding:12px 0}}
+<<<<<<< HEAD
 
 /* ===== Bổ sung cho các chức năng Bước 4 trở đi ===== */
 .section-space-sm{padding-top:36px;padding-bottom:56px}
@@ -92,3 +93,5 @@ a{text-decoration:none}
 @media(max-width:767px){.admin-wrap{display:block}.admin-side{width:auto;padding:12px 0}.admin-nav{flex-direction:row;flex-wrap:wrap;margin-top:8px}.admin-nav a{padding:6px 12px;border-left:0}.admin-content{padding:14px}.bar-val{width:90px}}
 .btn-sm{white-space:nowrap}
 .table .form-control-sm{min-width:64px}
+=======
+>>>>>>> 059dce06aba587c02473ce320094788820a88ecc
